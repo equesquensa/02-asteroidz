@@ -31,4 +31,4 @@ There is no build, lint or test setup. `node --check game.js` checks syntax only
 - The playfield is a fixed 800×600 (`W`, `H`), duplicated in the canvas attributes in `index.html`.
 - Positions wrap with `wrap()`, but collision (`dist`) and drawing do not account for wrapping, so objects straddling an edge neither render nor collide on the opposite side.
 - Movement is scaled by `dt` (seconds, capped at 0.05), except ship `DRAG`, which is applied per frame and so depends on refresh rate.
-- The README mentions power-ups and a "shooting star" asteroid type; neither exists in `game.js`.
+- The only power-up is triple shot (`PowerUp`, `tripleTimer`), dropped exactly once per level (`dropCountdown`, set in `spawnAsteroids`). The "shooting star" asteroid type the README mentions does not exist in `game.js`.
